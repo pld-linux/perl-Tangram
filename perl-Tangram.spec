@@ -9,12 +9,12 @@
 Summary:	Tangram - object-relational mapper module
 Summary(pl.UTF-8):	Tangram - moduł odwzorowywania obiektowo-relacyjnego
 Name:		perl-Tangram
-Version:	2.10
-Release:	0.1
+Version:	2.12
+Release:	1
 License:	GPL or commercial
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/%{pdir}/%{pdir}-%{version}.tar.gz
-# Source0-md5:	a55e320d8b96f7023dda927c36361e5e
+# Source0-md5:	9427acacac0af1af2810741976bf8723
 URL:		http://www.soundobjectlogic.com/tangram/
 BuildRequires:	perl-devel >= 1:5.8.0
 BuildRequires:	rpm-perlprov >= 4.1-13
@@ -58,6 +58,9 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+find $RPM_BUILD_ROOT%{perl_vendorlib}/Tangram -name '*.pod' -delete
+%{__rm} $RPM_BUILD_ROOT%{perl_vendorlib}/Tangram.pod
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -114,6 +117,8 @@ rm -rf $RPM_BUILD_ROOT
 %{perl_vendorlib}/Tangram/Type/Dump/*.pm
 %dir %{perl_vendorlib}/Tangram/Type/Hash
 %{perl_vendorlib}/Tangram/Type/Hash/*.pm
+%dir %{perl_vendorlib}/Tangram/Type/Interval
+%{perl_vendorlib}/Tangram/Type/Interval/*.pm
 %dir %{perl_vendorlib}/Tangram/Type/Ref
 %{perl_vendorlib}/Tangram/Type/Ref/*.pm
 %dir %{perl_vendorlib}/Tangram/Type/Set
